@@ -41,7 +41,6 @@ export default function CategoryPage() {
     const max = formData.get('maxPrice');
 
     const next = new URLSearchParams(searchParams);
-    console.log(next);
 
     if (typeof min === 'string' && min.trim() !== '') next.set('minPrice', min);
     else next.delete('minPrice');
@@ -111,6 +110,7 @@ export default function CategoryPage() {
         <Container>
           <div className={styles['products__layout']}>
             <PriceFilter
+              key={slug}
               className={styles['products__price-filter']}
               defaultMinPrice={searchParams.get('minPrice') ?? undefined}
               defaultMaxPrice={searchParams.get('maxPrice') ?? undefined}
