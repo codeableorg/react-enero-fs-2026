@@ -110,7 +110,7 @@ export default function CategoryPage() {
         <Container>
           <div className={styles['products__layout']}>
             <PriceFilter
-              key={slug}
+              key={`${slug}:${minPrice}:${maxPrice}`}
               className={styles['products__price-filter']}
               defaultMinPrice={searchParams.get('minPrice') ?? undefined}
               defaultMaxPrice={searchParams.get('maxPrice') ?? undefined}
