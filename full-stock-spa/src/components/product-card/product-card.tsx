@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { Product } from '../../types';
 import styles from './styles.module.css';
 
@@ -7,7 +8,7 @@ type ProductCardProps = {
 
 export default function ProductCard({ product }: ProductCardProps) {
   return (
-    <a href={`/products/${product.slug}`} className={styles['product-card']}>
+    <Link to={`/products/${product.slug}`} className={styles['product-card']}>
       <div className={styles['product-card__container']}>
         <div className={styles['product-card__image-container']}>
           <img
@@ -26,6 +27,6 @@ export default function ProductCard({ product }: ProductCardProps) {
           </p>
         </div>
       </div>
-    </a>
+    </Link>
   );
 }
